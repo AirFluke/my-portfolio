@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Abraham Acha</title>
+<meta name="description" content="Abraham Acha, cloud and DevOps engineer. Selected work in AWS, Terraform, Docker, observability and CI/CD.">
+<meta property="og:title" content="Abraham Acha, cloud and DevOps engineer">
+<meta property="og:description" content="Selected work in AWS, Terraform, Docker, observability and CI/CD.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700&family=Inter:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero band">
+  <nav aria-label="Main">
+    <a class="name" href="#top">Abraham Acha</a>
+    <span><a href="#work">Work</a><a href="#toolkit">Toolkit</a><a href="#contact">Contact</a></span>
+  </nav>
+  <div class="split" id="top">
+    <div>
+      <h1>I build cloud platforms that ship safely and recover fast</h1>
+      <p class="lead">I'm Abraham, a cloud and DevOps engineer and solutions architect. I work with AWS, Terraform, Docker and Python, and I care about systems that are scalable, secure and cost-efficient.</p>
+      <p class="actions"><a class="btn" href="#work">See the work</a><a class="btn quiet" href="https://github.com/AirFluke">GitHub profile</a></p>
+    </div>
+    <figure>
+      <svg id="yard" viewBox="0 0 720 470" role="img" aria-label="A rail junction showing a blue-green release: requests leave the load balancer and run to either the blue platform, version 1, or the green platform, version 2.">
+        <rect width="720" height="470" rx="18" fill="#02352f"/>
+        <path d="M0 330 Q180 250 330 330 T720 300 V452 a18 18 0 0 1-18 18 H18 a18 18 0 0 1-18-18Z" fill="#012b26"/>
+        <g fill="none">
+          <g stroke="#0d5a50" stroke-width="42" stroke-dasharray="7 13"><path d="M-20 235 H250 C360 235 350 120 460 120 H740"/><path d="M250 235 C360 235 350 350 460 350 H740"/></g>
+          <g stroke="#9fc4b4" stroke-width="26"><path id="toBlue" d="M-20 235 H250 C360 235 350 120 460 120 H740"/><path id="toGreen" d="M-20 235 H250 C360 235 350 350 460 350 H740"/></g>
+          <g stroke="#064a41" stroke-width="19"><path d="M-20 235 H250 C360 235 350 120 460 120 H740"/><path d="M-20 235 H250 C360 235 350 350 460 350 H740"/></g>
+        </g>
+        <g id="cars"></g>
+        <path d="M490 48 h230 v52 h-230z" fill="#011f1b"/><path d="M480 36 h240 v52 h-240z" fill="#5aa9f0"/><path d="M480 36 h240 v6 h-240z" fill="#a9d4fb"/>
+        <path d="M490 394 h230 v52 h-230z" fill="#011f1b"/><path d="M480 382 h240 v52 h-240z" fill="#8fdc7c"/><path d="M480 382 h240 v6 h-240z" fill="#d3f7c9"/>
+        <g font-family="Inter,system-ui,sans-serif" font-weight="600" font-size="26">
+          <text x="496" y="73" fill="#04233f">Blue, v1</text><text id="pBlue" x="704" y="73" text-anchor="end" fill="#04233f">100%</text>
+          <text x="496" y="419" fill="#0b3205">Green, v2</text><text id="pGreen" x="704" y="419" text-anchor="end" fill="#0b3205">0%</text>
+          <text x="28" y="186" fill="#e6f5c8">Load balancer</text>
+        </g>
+        <path d="M249 285 v66" stroke="#9fc4b4" stroke-width="7"/><rect x="228" y="262" width="42" height="42" rx="21" fill="#011f1b"/><circle id="lamp" cx="249" cy="283" r="13" fill="#5aa9f0"/>
+      </svg>
+      <figcaption>
+        <span id="status" aria-live="polite">All traffic is on v1.</span>
+        <span class="ctl"><button id="ship" type="button">Ship v2</button><button id="back" type="button" disabled>Roll back</button></span>
+      </figcaption>
+      <p class="note">An illustration of blue-green release, the pattern behind my <a href="https://github.com/AirFluke/ECS-BlUE-Green-Deployment">ECS deployment project</a>.</p>
+    </figure>
+  </div>
+</header>
+
+<main>
+<section class="band" id="work">
+  <h2>Selected work</h2>
+  <article class="feature">
+    <p class="fig"><b>2 of 3</b> votes needed to elect a leader</p>
+    <div>
+      <h3>StrongBox, a distributed secrets manager</h3>
+      <p>A three-node cluster that stores versioned, encrypted secrets. When the leader dies, the remaining nodes vote in a new one, and followers send writers to the current leader.</p>
+      <ul>
+        <li>Boots sealed; Shamir key shares are needed to unseal it</li>
+        <li>Issues short-lived PostgreSQL logins, and queues revocation for retry if the database is down</li>
+        <li>Ships a verifier that checks the audit log for tampering</li>
+      </ul>
+      <p class="tech">Bash, Docker Compose, OpenSSL, PostgreSQL, Nginx</p>
+      <a href="https://github.com/AirFluke/real-strongbox">StrongBox on GitHub</a>
+    </div>
+  </article>
+  <article class="feature">
+    <p class="fig"><b>60 s</b> sliding window, tracked per IP and globally</p>
+    <div>
+      <h3>Traffic anomaly detector</h3>
+      <p>A daemon that learns what normal HTTP traffic looks like, then bans abusive IPs at the firewall. It sits alongside a Nextcloud deployment.</p>
+      <ul>
+        <li>Fires on a z-score above 3 or a rate over 5 times the baseline</li>
+        <li>Tightens both limits when one IP's error rate surges</li>
+        <li>Bans for 10 minutes, 30 minutes, 2 hours, then permanently</li>
+      </ul>
+      <p class="tech">Python, iptables, Docker, Nginx, Flask</p>
+      <a href="https://github.com/AirFluke/hng-detector">Detector on GitHub</a>
+      <a href="https://dev.to/airfluke/how-i-built-a-real-time-ddos-detection-engine-from-scratch-no-fail2ban-mo5">How I built it</a>
+    </div>
+  </article>
+  <article class="feature">
+    <p class="fig"><b>3 signals</b> in one place: metrics, logs and traces</p>
+    <div>
+      <h3>MeetMind observability platform</h3>
+      <p>Runs on its own server, so monitoring can be created or destroyed without touching the application. Terraform provisions the whole thing.</p>
+      <ul>
+        <li>Probes HTTP endpoints and TLS certificates from outside</li>
+        <li>Collects DORA delivery metrics from GitHub Actions</li>
+        <li>Includes SLO definitions and an error-budget policy</li>
+      </ul>
+      <p class="tech">Terraform, AWS EC2, Prometheus, Grafana, Loki, Tempo, OpenTelemetry</p>
+      <a href="https://github.com/AirFluke/meetmind-observability">MeetMind on GitHub</a>
+    </div>
+  </article>
+  <h3 class="more">More projects</h3>
+  <div class="grid">
+    <article><h4><a href="https://github.com/AirFluke/Forge">Forge</a></h4><p>A CI/CD platform with its own artifact registry. Runs jobs in dependency order inside locked-down containers.</p><p class="tech">Python, Docker, SQLite</p></article>
+    <article><h4><a href="https://github.com/AirFluke/devops-sandbox">DevOps Sandbox</a></h4><p>Self-service temporary environments with health checks, automatic expiry and simulated outages.</p><p class="tech">Bash, Flask, Docker, Nginx</p></article>
+    <article><h4><a href="https://github.com/AirFluke/hng-swiftdeploy">SwiftDeploy</a></h4><p>One manifest generates the full stack config, with stable and canary modes.</p><p class="tech">Python, Docker Compose, Nginx</p></article>
+    <article><h4><a href="https://github.com/AirFluke/ECS-BlUE-Green-Deployment">ECS blue-green</a></h4><p>A complete blue-green release setup on AWS, defined in Terraform and triggered from Python.</p><p class="tech">Terraform, ECS, CodeDeploy, ALB</p></article>
+    <article><h4><a href="https://github.com/AirFluke/Java-Infra-Terraform-Setup">Java app on AWS</a></h4><p>Private application servers and database behind a public load balancer, spread across availability zones.</p><p class="tech">Terraform, VPC, EC2, RDS</p></article>
+    <article><h4><a href="https://github.com/AirFluke/my-portfolio">This site</a></h4><p>Static files, checked and deployed by a pipeline on every push to main.</p><p class="tech">GitHub Actions, GitHub Pages</p></article>
+  </div>
+</section>
+
+<section class="band kit" id="toolkit">
+  <h2>Toolkit</h2>
+  <dl>
+    <div><dt>Cloud and infrastructure</dt><dd>AWS (ECS, EC2, RDS, VPC, CodeDeploy), Terraform, Ansible</dd></div>
+    <div><dt>Containers and delivery</dt><dd>Docker, Kubernetes, GitHub Actions, GitLab CI, Jenkins, Nginx</dd></div>
+    <div><dt>Observability</dt><dd>Prometheus, Grafana, Loki, Tempo, Alertmanager, OpenTelemetry</dd></div>
+    <div><dt>Code and data</dt><dd>Python, Bash, Go, JavaScript, PostgreSQL, MySQL, SQLite</dd></div>
+  </dl>
+</section>
+</main>
+
+<footer class="band foot" id="contact">
+  <h2>Have a system that needs to stay up?</h2>
+  <p class="lead">Message me on X, or read the code first.</p>
+  <p class="actions"><a class="btn" href="https://x.com/achaabraham10">Message me on X</a><a class="btn quiet" href="https://github.com/AirFluke">GitHub</a><a class="btn quiet" href="https://dev.to/airfluke">Writing on dev.to</a></p>
+</footer>
+<script src="main.js"></script>
+</body>
+</html>

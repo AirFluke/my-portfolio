@@ -74,7 +74,8 @@
       <p>A three-node cluster that stores versioned, encrypted secrets. When the leader dies, the remaining nodes vote in a new one, and followers send writers to the current leader.</p>
       <ul>
         <li>Boots sealed; Shamir key shares are needed to unseal it</li>
-        <li>Issues short-lived PostgreSQL logins, and queues revocation for retry if the database is down</li>
+        <li>Refuses writes from a cut-off leader, checked on every push by cutting off and killing real nodes</li>
+        <li>Issues a separate PostgreSQL login per request, each with a lease</li>
         <li>Ships a verifier that checks the audit log for tampering</li>
       </ul>
       <p class="tech">Bash, Docker Compose, OpenSSL, PostgreSQL, Nginx</p>

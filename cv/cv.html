@@ -37,7 +37,7 @@ h3,li,p{break-inside:avoid}h2,h3{break-after:avoid}
 <li>Set up monitoring with Prometheus, Grafana and Azure Monitor.</li></ul>
 <h2>Selected projects</h2>
 <ul><li><b><a href="https://github.com/AirFluke/hng-detector">Traffic anomaly detector</a>:</b> Python daemon that learns normal web traffic, bans abusive IPs at the firewall and alerts Slack. Firewall bans are tested on Linux on every push.</li>
-<li><b><a href="https://github.com/AirFluke/real-strongbox">StrongBox</a>:</b> three-node encrypted secrets manager with leader election and short-lived database logins.</li>
+<li><b><a href="https://github.com/AirFluke/real-strongbox">StrongBox</a>:</b> three-node encrypted secrets manager. Failover is tested on every push by cutting off and killing leaders.</li>
 <li><b><a href="https://github.com/AirFluke/meetmind-observability">MeetMind observability</a>:</b> metrics, logs and traces on a separate server, provisioned with Terraform.</li>
 <li><b><a href="https://github.com/AirFluke/Forge">Forge</a>:</b> CI/CD platform with an artifact registry that runs jobs in locked-down containers.</li>
 <li><b><a href="https://github.com/AirFluke/ECS-BlUE-Green-Deployment">ECS blue-green</a>:</b> blue-green releases on AWS with Terraform and CodeDeploy.</li></ul>

@@ -85,11 +85,11 @@
     <p class="fig"><b>60 s</b> sliding window, tracked per IP and globally</p>
     <div>
       <h3>Traffic anomaly detector</h3>
-      <p>A daemon that learns what normal HTTP traffic looks like, then bans abusive IPs at the firewall. It sits alongside a Nextcloud deployment.</p>
+      <p>A daemon that learns what normal HTTP traffic looks like, then adds a firewall rule against abusive IPs. It sits alongside a Nextcloud deployment.</p>
       <ul>
         <li>Fires on a z-score above 3 or a rate over 5 times the baseline</li>
         <li>Tightens both limits when one IP's error rate surges</li>
-        <li>Bans for 10 minutes, 30 minutes, 2 hours, then permanently</li>
+        <li>Lifts each ban automatically after 10 minutes and logs every action</li>
       </ul>
       <p class="tech">Python, iptables, Docker, Nginx, Flask</p>
       <a href="https://github.com/AirFluke/hng-detector">Detector on GitHub</a>
@@ -184,8 +184,8 @@
 
 <footer class="band dark" id="contact">
   <h2>Have a system that needs to stay up?</h2>
-  <p class="lead">Message me on LinkedIn, or read the code first.</p>
-  <p class="actions"><a class="btn" href="https://www.linkedin.com/in/abraham-acha-airfluke-277801230/">Message me on LinkedIn</a><a class="btn quiet" href="https://github.com/AirFluke">GitHub</a><a class="btn quiet" href="https://dev.to/airfluke">dev.to</a><a class="btn quiet" href="https://medium.com/@ryank5617">Medium</a><a class="btn quiet" href="https://x.com/achaabraham10">X</a></p>
+  <p class="lead">Email me, or read the code first.</p>
+  <p class="actions"><a class="btn" href="mailto:achaabraham10@gmail.com">achaabraham10@gmail.com</a><a class="btn quiet" href="https://www.linkedin.com/in/abraham-acha-airfluke-277801230/">LinkedIn</a><a class="btn quiet" href="https://github.com/AirFluke">GitHub</a><a class="btn quiet" href="https://dev.to/airfluke">dev.to</a><a class="btn quiet" href="https://medium.com/@ryank5617">Medium</a><a class="btn quiet" href="https://x.com/achaabraham10">X</a></p>
 </footer>
 <script src="main.js"></script>
 </body>

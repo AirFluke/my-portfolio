@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Traffic anomaly detector, Abraham Acha</title>
+<meta name="description" content="Case study: a Python daemon that learns normal web traffic and responds to abusive IPs.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700&family=Inter:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+.case h1{max-width:18ch}.case .band:not(.top){padding-block:clamp(36px,5vw,68px)}
+.facts{margin-top:20px;color:var(--soft)}
+.steps{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px}
+.steps li{position:relative;margin:0;padding:20px;border-radius:16px;background:#191d27}
+.steps li+li::before{content:"\2192";position:absolute;left:-29px;top:50%;translate:0 -50%;font-size:22px;color:#4da3ff}
+.steps b{display:block;font-size:18px;margin-bottom:6px}.steps span{color:#c3cad8;font-size:16px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px clamp(24px,5vw,72px);margin-top:28px}.two p{margin-top:8px}
+.wrap{overflow-x:auto;margin-top:24px}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:12px 16px 12px 0;border-bottom:1px solid var(--rule)}th{font-weight:600;color:var(--soft)}
+.case section>p:not(.actions){max-width:68ch;margin-top:14px}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps li:nth-child(3)::before{content:none}}
+@media(max-width:600px){.steps,.two{grid-template-columns:minmax(0,1fr)}.steps li:nth-child(n+2)::before{content:"\2193";left:50%;top:-18px;translate:-50% -50%}table{font-size:14px}th,td{padding-right:10px}}
+</style>
+</head>
+<body class="case">
+<header class="band top">
+  <nav aria-label="Main">
+    <a class="name" href="index.html">Abraham Acha</a>
+    <span><a href="index.html#work">All work</a><a class="cta" href="#contact">Contact</a></span>
+  </nav>
+</header>
+<main>
+<section class="band">
+  <h1>Teaching a server to spot abusive traffic</h1>
+  <p class="lead">A Python daemon that reads web requests as they happen, learns what normal looks like, and responds to abusive IPs without anyone watching.</p>
+  <p class="facts">Solo project, April 2026. Python, Docker, Nginx, iptables, Slack.</p>
+  <p class="actions"><a class="btn" href="https://github.com/AirFluke/hng-detector">Read the code</a><a class="btn quiet" href="https://dev.to/airfluke/how-i-built-a-real-time-ddos-detection-engine-from-scratch-no-fail2ban-mo5">Full build article</a></p>
+</section>
+<section class="band dark">
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li><b>Nginx logs</b><span>Every request to Nextcloud is written as one line of JSON.</span></li>
+    <li><b>Monitor reads</b><span>The daemon follows the log live and survives log rotation.</span></li>
+    <li><b>Detector compares</b><span>Each IP's last 60 seconds are checked against the learned baseline.</span></li>
+    <li><b>Blocker responds</b><span>It adds a firewall rule, alerts Slack and writes to the audit log.</span></li>
+  </ol>
+</section>
+<section class="band">
+  <h2>The problem</h2>
+  <p>A public Nextcloud server gets traffic from anyone. A fixed request limit is hard to set, because busy hours and quiet nights look so different. I built the detection myself instead of installing Fail2Ban, so I would understand every decision it made.</p>
+</section>
+<section class="band pale">
+  <h2>Decisions that mattered</h2>
+  <div class="two">
+    <div><h3>A true sliding window</h3><p>A counter that resets each minute misses a burst that straddles the reset. I keep the time of every request and drop those older than 60 seconds.</p></div>
+    <div><h3>Two checks, not one</h3><p>An IP is flagged if its rate is 3 standard deviations above normal, or more than 5 times the average. Each covers a case the other misses.</p></div>
+    <div><h3>A baseline with a floor</h3><p>My first version raised false alarms on quiet nights, when tiny changes looked huge. A minimum average of 1 request per second fixed it.</p></div>
+    <div><h3>Host networking</h3><p>Firewall rules made inside a normal container affect only that container. The detector runs on the host's network so its rules reach the server.</p></div>
+  </div>
+</section>
+<section class="band">
+  <h2>The second check earned its place</h2>
+  <p>These are the three bans from my test run on 26 April 2026, taken from the audit log.</p>
+  <div class="wrap"><table>
+    <thead><tr><th>Time (UTC)</th><th>Rate</th><th>Average</th><th>Z-score</th><th>Caught by</th></tr></thead>
+    <tbody>
+      <tr><td>14:20</td><td>2.70/s</td><td>1.00/s</td><td>3.01</td><td>Z-score</td></tr>
+      <tr><td>14:33</td><td>6.22/s</td><td>1.24/s</td><td><strong>0.78</strong></td><td><strong>5 times average</strong></td></tr>
+      <tr><td>14:38</td><td>2.52/s</td><td>1.00/s</td><td>3.03</td><td>Z-score</td></tr>
+    </tbody>
+  </table></div>
+  <p>The first burst made traffic look naturally erratic, so the second one, more than twice as fast, scored only 0.78. The z-score alone would have let it through. The simpler check caught it.</p>
+</section>
+<section class="band pale">
+  <h2>What a later review found</h2>
+  <p>Going back over the code in December 2026 turned up three problems the first tests had missed. All three are fixed.</p>
+  <div class="two">
+    <div><h3>Bans that did not block</h3><p>Docker forwards traffic for published ports, so it skipped the INPUT chain where the rules were. Bans now also go in Docker's DOCKER-USER chain.</p></div>
+    <div><h3>Repeat offenders started over</h3><p>Lifting a ban deleted its history, so every ban lasted 10 minutes. Bans now grow to 30 minutes, 2 hours, then permanent.</p></div>
+    <div><h3>Attacks taught the baseline</h3><p>Attack traffic was counted as normal. Leaving flagged requests out cut the average after a simulated attack from 9.16 to 2.08 requests per second.</p></div>
+    <div><h3>Tests that prove it</h3><p>Every push now bans a simulated outside client on a real Linux host, and fails if that client can still connect.</p></div>
+  </div>
+  <p class="actions"><a class="btn quiet" href="https://github.com/AirFluke/hng-detector/actions">See the test runs</a></p>
+</section>
+</main>
+<footer class="band dark" id="contact">
+  <h2>Want to talk it through?</h2>
+  <p class="actions"><a class="btn" href="mailto:achaabraham10@gmail.com">achaabraham10@gmail.com</a><a class="btn quiet" href="index.html#work">See more work</a></p>
+</footer>
+</body>
+</html>

@@ -20,18 +20,26 @@ class Page(HTMLParser):
             self.errors.append(f"image without alt text: {a.get('src')}")
 
 
-page = Page()
-page.feed((SITE / "index.html").read_text(encoding="utf-8"))
-errors = page.errors
-errors += [f"duplicate id: {i}" for i in sorted({i for i in page.ids if page.ids.count(i) > 1})]
-for ref in page.refs:
-    if ref.startswith("#"):
-        if ref[1:] not in page.ids:
-            errors.append(f"broken anchor: {ref}")
-    elif ref.startswith("http://"):
-        errors.append(f"insecure link: {ref}")
-    elif not ref.startswith(("https://", "mailto:")) and not (SITE / ref).is_file():
-        errors.append(f"missing file: {ref}")
+pages = {}
+for path in sorted(SITE.glob("*.html")):
+    pages[path.name] = Page()
+    pages[path.name].feed(path.read_text(encoding="utf-8"))
 
-print("\n".join(errors) or f"OK: {len(page.refs)} links, {len(page.ids)} ids")
+errors = []
+for name, page in pages.items():
+    found = list(page.errors)
+    found += [f"duplicate id: {i}" for i in sorted({i for i in page.ids if page.ids.count(i) > 1})]
+    for ref in page.refs:
+        if ref.startswith("http://"):
+            found.append(f"insecure link: {ref}")
+        elif not ref.startswith(("https://", "mailto:")):
+            file, _, anchor = ref.partition("#")
+            file = file or name
+            if not (SITE / file).is_file():
+                found.append(f"missing file: {ref}")
+            elif anchor and anchor not in pages[file].ids:
+                found.append(f"broken anchor: {ref}")
+    errors += [f"{name}: {e}" for e in found]
+
+print("\n".join(errors) or f"OK: {len(pages)} pages, {sum(len(p.refs) for p in pages.values())} links")
 sys.exit(bool(errors))

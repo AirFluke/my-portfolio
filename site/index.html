@@ -26,7 +26,7 @@
   <div class="intro">
     <h1>I build cloud platforms that ship safely and recover fast</h1>
     <p class="lead">I'm Abraham, a cloud and DevOps engineer and AWS Certified Solutions Architect. I work with AWS, Azure, Terraform and Kubernetes, and I automate the path from commit to production.</p>
-    <p class="actions"><a class="btn" href="#work">See the work</a><a class="btn quiet" href="https://www.linkedin.com/in/abraham-acha-airfluke-277801230/">LinkedIn</a></p>
+    <p class="actions"><a class="btn" href="#work">See the work</a><a class="btn quiet" href="Abraham-Acha-CV.pdf">View CV</a><a class="btn quiet" href="https://www.linkedin.com/in/abraham-acha-airfluke-277801230/">LinkedIn</a></p>
   </div>
   <figure class="portrait"><img src="abraham.jpg" width="1000" height="1000" alt="Illustrated portrait of Abraham Acha against a bright blue sky"></figure>
 </section>
@@ -85,13 +85,14 @@
     <p class="fig"><b>60 s</b> sliding window, tracked per IP and globally</p>
     <div>
       <h3>Traffic anomaly detector</h3>
-      <p>A daemon that learns what normal HTTP traffic looks like, then adds a firewall rule against abusive IPs. It sits alongside a Nextcloud deployment.</p>
+      <p>A daemon that learns what normal HTTP traffic looks like, then bans abusive IPs at the firewall. It sits alongside a Nextcloud deployment.</p>
       <ul>
         <li>Fires on a z-score above 3 or a rate over 5 times the baseline</li>
         <li>Tightens both limits when one IP's error rate surges</li>
-        <li>Lifts each ban automatically after 10 minutes and logs every action</li>
+        <li>Bans for 10 minutes, 30 minutes, 2 hours, then permanently</li>
       </ul>
       <p class="tech">Python, iptables, Docker, Nginx, Flask</p>
+      <a href="traffic-detector.html">Read the case study</a>
       <a href="https://github.com/AirFluke/hng-detector">Detector on GitHub</a>
       <a href="https://dev.to/airfluke/how-i-built-a-real-time-ddos-detection-engine-from-scratch-no-fail2ban-mo5">How I built it</a>
     </div>

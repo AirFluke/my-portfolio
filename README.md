@@ -15,3 +15,7 @@ Open http://localhost:8000.
 ## How it ships
 
 Pull requests run the checks in `scripts/check.py` (missing files, broken anchors, duplicate ids) and a JavaScript syntax check. A push to `main` runs the same checks, then deploys `site/`.
+
+## Update the CV
+
+Edit `cv/cv.html`, then print it to `site/Abraham-Acha-CV.pdf` from Chrome (A4, one page, no headers or footers).

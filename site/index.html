@@ -127,6 +127,20 @@
 <section class="band pale" id="experience">
   <h2>Experience</h2>
   <article class="feature">
+    <div><h3>Freelance platform engineer, Vault and Kubernetes</h3><p class="tech">Remote, 2026</p></div>
+    <div>
+      <p>Secrets management work for another contractor, across self-hosted Vault Enterprise and HCP Vault on AWS.</p>
+      <ul>
+        <li>Upgraded a production Vault to high availability with no downtime, then closed its public access</li>
+        <li>Built a second managed Vault in Terraform, privately networked to existing AWS environments</li>
+        <li>Moved Vault configuration into code, with short-lived admin tokens and an approval before every apply</li>
+        <li>Migrated the first clusters off self-hosted Vault, checking copied secrets by hash so no value was ever shown</li>
+        <li>Fixed the cause of repeated certificate failures with a stable CA key and automatic TLS reloads</li>
+      </ul>
+      <p class="tech">HashiCorp Vault, Terraform, Kubernetes, External Secrets Operator, ArgoCD, GitLab CI, AWS</p>
+    </div>
+  </article>
+  <article class="feature">
     <div><h3>Freelance cloud and DevOps engineer</h3><p class="tech">Remote, 2024 to 2025</p></div>
     <div>
       <p>Hands-on delivery work for other contractors, supporting projects they were engaged on.</p>
@@ -157,8 +171,8 @@
   <h2>Toolkit</h2>
   <dl>
     <div><dt>Cloud and infrastructure</dt><dd>AWS, Azure, Terraform, Terraform Cloud, Ansible</dd></div>
-    <div><dt>Containers and delivery</dt><dd>Docker, Kubernetes, Helm, ArgoCD, GitHub Actions, Jenkins, Azure DevOps</dd></div>
-    <div><dt>Security and observability</dt><dd>Trivy, SonarQube, IAM, Prometheus, Grafana, Loki, OpenTelemetry, Splunk</dd></div>
+    <div><dt>Containers and delivery</dt><dd>Docker, Kubernetes, Helm, ArgoCD, GitHub Actions, GitLab CI, Jenkins, Azure DevOps</dd></div>
+    <div><dt>Security and observability</dt><dd>HashiCorp Vault, Trivy, SonarQube, IAM, Prometheus, Grafana, Loki, OpenTelemetry, Splunk</dd></div>
     <div><dt>Code and data</dt><dd>Python, Bash, Go, PostgreSQL, MySQL, SQL Server, MongoDB</dd></div>
   </dl>
 </section>

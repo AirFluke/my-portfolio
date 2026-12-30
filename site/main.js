@@ -13,7 +13,7 @@
 
   const cars = Array.from({ length: COUNT }, (_, i) => {
     const el = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-    el.innerHTML = '<rect x="-27" y="-9" width="58" height="24" rx="7" fill="#011f1b"/><rect x="-30" y="-13" width="60" height="26" rx="7" fill="#f6fbea"/><rect x="-30" y="7" width="60" height="6" rx="3" fill="#c9dcab"/><rect x="12" y="-8" width="10" height="16" rx="3" fill="#02352f"/>';
+    el.innerHTML = '<rect x="-27" y="-9" width="58" height="24" rx="7" fill="#05060a"/><rect x="-30" y="-13" width="60" height="26" rx="7" fill="#ffffff"/><rect x="-30" y="7" width="60" height="6" rx="3" fill="#b9c6dc"/><rect x="12" y="-8" width="10" height="16" rx="3" fill="#14171f"/>';
     $('cars').append(el);
     return { el, at: i / COUNT, to: 0, routed: i / COUNT > SPLIT };
   });
@@ -41,7 +41,7 @@
     green = pct;
     $('pGreen').textContent = pct + '%';
     $('pBlue').textContent = 100 - pct + '%';
-    $('lamp').setAttribute('fill', pct ? '#8fdc7c' : '#5aa9f0');
+    $('lamp').setAttribute('fill', pct ? '#5ee09a' : '#4da3ff');
     $('status').textContent = text;
     $('ship').disabled = pct > 0;
     $('back').disabled = pct === 0;

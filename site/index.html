@@ -68,21 +68,6 @@
 <section class="band" id="work">
   <h2>Selected work</h2>
   <article class="feature">
-    <p class="fig"><b>2 of 3</b> votes needed to elect a leader</p>
-    <div>
-      <h3>StrongBox, a distributed secrets manager</h3>
-      <p>A three-node cluster that stores versioned, encrypted secrets. When the leader dies, the remaining nodes vote in a new one, and followers send writers to the current leader.</p>
-      <ul>
-        <li>Boots sealed; Shamir key shares are needed to unseal it</li>
-        <li>Refuses writes from a cut-off leader, checked on every push by cutting off and killing real nodes</li>
-        <li>Issues a separate PostgreSQL login per request, each with a lease</li>
-        <li>Ships a verifier that checks the audit log for tampering</li>
-      </ul>
-      <p class="tech">Bash, Docker Compose, OpenSSL, PostgreSQL, Nginx</p>
-      <a href="https://github.com/AirFluke/real-strongbox">StrongBox on GitHub</a>
-    </div>
-  </article>
-  <article class="feature">
     <p class="fig"><b>60 s</b> sliding window, tracked per IP and globally</p>
     <div>
       <h3>Traffic anomaly detector</h3>
@@ -96,6 +81,21 @@
       <a href="traffic-detector.html">Read the case study</a>
       <a href="https://github.com/AirFluke/hng-detector">Detector on GitHub</a>
       <a href="https://dev.to/airfluke/how-i-built-a-real-time-ddos-detection-engine-from-scratch-no-fail2ban-mo5">How I built it</a>
+    </div>
+  </article>
+  <article class="feature">
+    <p class="fig"><b>2 of 3</b> nodes must store a write before it counts</p>
+    <div>
+      <h3>StrongBox, a distributed secrets manager</h3>
+      <p>A three-node cluster that keeps versioned, encrypted secrets. A write counts only once two nodes hold it, so when the leader dies, the others elect a new one with nothing lost.</p>
+      <ul>
+        <li>Boots sealed, and only valid Shamir key shares can open it</li>
+        <li>Tested on every push by killing the leader while writes stream in</li>
+        <li>Issues a separate PostgreSQL login per request, each with a lease</li>
+        <li>Ships a verifier that checks the audit log for tampering</li>
+      </ul>
+      <p class="tech">Bash, Docker Compose, OpenSSL, PostgreSQL, Nginx</p>
+      <a href="https://github.com/AirFluke/real-strongbox">StrongBox on GitHub</a>
     </div>
   </article>
   <article class="feature">
